@@ -9,7 +9,7 @@ import { Logo } from "@/components/logo";
 
 export default function SharePage() {
   const [shareMessage, setShareMessage] = useState("");
-  const { toast } = use-toast();
+  const { toast } = useToast();
 
   useEffect(() => {
     const email = localStorage.getItem("transformedEmail") || "";
