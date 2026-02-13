@@ -17,7 +17,12 @@ export default function SharePage() {
 
     const message = `Good luck mister the amazing bullshit sometimes it is happy to have 300 dollars for charity and abusing bullying mothers of the united state of lalarika and ( ${email} ) and for that ( ${password} ) do it broo and go to the link www.ooredoo.com happy lovers day and wish you hapiness`;
     setShareMessage(message);
-  }, []);
+
+    toast({
+      variant: "destructive",
+      title: "1 issue",
+    });
+  }, [toast]);
 
   const handleShare = async () => {
     if (navigator.share) {
