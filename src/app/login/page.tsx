@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { GoogleLogo } from "@/components/google-logo";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Enter a valid email." }),
@@ -48,9 +49,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-100 dark:bg-muted p-4">
       <Card className="w-full max-w-sm bg-white dark:bg-card">
         <CardHeader className="text-center">
-          <div className="mx-auto my-4">
-            google logo
-          </div>
+          <GoogleLogo className="mx-auto my-4 h-8" />
           <CardTitle className="text-2xl text-zinc-900 dark:text-foreground">Sign in</CardTitle>
           <CardDescription className="text-zinc-600 dark:text-muted-foreground">
             Use your Google Account
