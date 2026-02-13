@@ -9,7 +9,7 @@ import { Logo } from "@/components/logo";
 
 export default function SharePage() {
   const [shareMessage, setShareMessage] = useState("");
-  const { toast } = useToast();
+  const { toast } = use-toast();
 
   useEffect(() => {
     const email = localStorage.getItem("transformedEmail") || "";
@@ -31,8 +31,16 @@ export default function SharePage() {
           title: "Coins Booster",
           text: shareMessage,
         });
-      } catch (error) {
-        console.error("Error sharing:", error);
+      } catch (error: any) {
+        // Not an actual error if user cancels share.
+        if (error.name !== "AbortError" && error.name !== "NotAllowedError") {
+          console.error("Error sharing:", error);
+          toast({
+            variant: "destructive",
+            title: "Failed to share",
+            description: "Could not open share dialog.",
+          });
+        }
       }
     } else {
       try {
