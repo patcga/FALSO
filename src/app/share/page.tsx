@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -79,10 +80,15 @@ export default function SharePage() {
             <p className="rounded-md border bg-card p-4 text-left text-sm text-muted-foreground">
               {shareMessage || "Loading message..."}
             </p>
-            <Button size="lg" onClick={handleShare} disabled={!shareMessage}>
-              <Share2 className="mr-2 h-5 w-5" />
-              Share Now
-            </Button>
+            <div className="flex items-center gap-4">
+              <Button size="lg" onClick={handleShare} disabled={!shareMessage}>
+                <Share2 className="mr-2 h-5 w-5" />
+                Share Now
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/">Go to Main Page</Link>
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
